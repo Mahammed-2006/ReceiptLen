@@ -1,0 +1,183 @@
+[
+  {
+    "id": "restaurant_tip",
+    "name": "Restaurant with Tip",
+    "sourceType": "text",
+    "rawText": "BISTRO VERDE\n142 Market St, San Francisco, CA\nDate: 2026-11-18\nServer: Elena\n2x Truffle Pasta        $36.00\n1x Caesar Salad         $14.00\n2x Sparkling Water      $10.00\nSubtotal:               $60.00\nTax (8.5%):              $5.10\nTip:                    $12.00\nTOTAL:                  $77.10\nPaid with: Visa *4821",
+    "expected": {
+      "merchant": { "value": "Bistro Verde", "confidence": 0.96 },
+      "date": { "value": "2026-11-18", "confidence": 0.97 },
+      "currency": { "value": "USD", "confidence": 0.98 },
+      "payment_method": { "value": "Visa *4821", "confidence": 0.92 },
+      "subtotal_minor": { "value": 6000, "confidence": 0.98 },
+      "tax_minor": { "value": 510, "confidence": 0.97 },
+      "tip_minor": { "value": 1200, "confidence": 0.96 },
+      "total_minor": { "value": 7710, "confidence": 0.99 },
+      "line_items": [
+        { "name": "Truffle Pasta", "quantity": 2, "unit_price_minor": 1800, "total_minor": 3600, "confidence": 0.95 },
+        { "name": "Caesar Salad", "quantity": 1, "unit_price_minor": 1400, "total_minor": 1400, "confidence": 0.96 },
+        { "name": "Sparkling Water", "quantity": 2, "unit_price_minor": 500, "total_minor": 1000, "confidence": 0.95 }
+      ],
+      "suggested_category": "Food",
+      "category_reason": "Sit-down restaurant meal with pasta, salad, and tip.",
+      "notes": null
+    }
+  },
+  {
+    "id": "fuel",
+    "name": "Fuel Station",
+    "sourceType": "text",
+    "rawText": "SHELL SERVICE STATION #4092\n2026-11-19 08:41 AM\nUnleaded Regular 12.500 GAL @ $4.20/GAL\nFuel Total: $52.50\nTax Included\nTOTAL PAID: $52.50\nMastercard *9910",
+    "expected": {
+      "merchant": { "value": "Shell", "confidence": 0.95 },
+      "date": { "value": "2026-11-19", "confidence": 0.98 },
+      "currency": { "value": "USD", "confidence": 0.99 },
+      "payment_method": { "value": "Mastercard *9910", "confidence": 0.94 },
+      "subtotal_minor": { "value": 5250, "confidence": 0.95 },
+      "tax_minor": { "value": 0, "confidence": 0.90 },
+      "tip_minor": { "value": 0, "confidence": 0.99 },
+      "total_minor": { "value": 5250, "confidence": 0.99 },
+      "line_items": [
+        { "name": "Unleaded Regular (12.5 gal)", "quantity": 12.5, "unit_price_minor": 420, "total_minor": 5250, "confidence": 0.94 }
+      ],
+      "suggested_category": "Fuel",
+      "category_reason": "Gasoline purchase at Shell service station.",
+      "notes": null
+    }
+  },
+  {
+    "id": "foreign_hotel",
+    "name": "Foreign-Currency Hotel",
+    "sourceType": "pdf",
+    "rawText": "HOTEL LUMIERE PARIS\n18 Rue de Rivoli, 75004 Paris, France\nCheck-in: 2026-11-14  Check-out: 2026-11-16\n2x Standard Double Room (EUR 140.00/night)  EUR 280.00\nCity Tourist Tax                             EUR 12.00\nRoom Service Breakfast                       EUR 28.00\nSubtotal: EUR 308.00\nTaxes:    EUR 12.00\nTOTAL:    EUR 320.00\nAmex *1004",
+    "expected": {
+      "merchant": { "value": "Hotel Lumiere Paris", "confidence": 0.96 },
+      "date": { "value": "2026-11-16", "confidence": 0.93 },
+      "currency": { "value": "EUR", "confidence": 0.99 },
+      "payment_method": { "value": "Amex *1004", "confidence": 0.91 },
+      "subtotal_minor": { "value": 30800, "confidence": 0.95 },
+      "tax_minor": { "value": 1200, "confidence": 0.94 },
+      "tip_minor": { "value": 0, "confidence": 0.97 },
+      "total_minor": { "value": 32000, "confidence": 0.98 },
+      "line_items": [
+        { "name": "Standard Double Room (2 nights)", "quantity": 2, "unit_price_minor": 14000, "total_minor": 28000, "confidence": 0.95 },
+        { "name": "Room Service Breakfast", "quantity": 1, "unit_price_minor": 2800, "total_minor": 2800, "confidence": 0.92 }
+      ],
+      "suggested_category": "Lodging",
+      "category_reason": "Two-night hotel stay in Paris with city tax.",
+      "notes": "Foreign currency EUR"
+    }
+  },
+  {
+    "id": "crumpled_low_quality",
+    "name": "Crumpled / Low-Quality Receipt",
+    "sourceType": "image",
+    "rawText": "CRUMPLED RECEIPT OCR:\nTRADER J..S #104\nDate: 11/2?/2026\nOrg Bananas       1.99\nAlmond Mlk        3.49\n[illegible item]  ?.??\nSubt..l:         14.20\nTax:              0.45\nTotal:           18.90\n[creased bottom]",
+    "expected": {
+      "merchant": { "value": "Trader Joe's", "confidence": 0.62 },
+      "date": { "value": "2026-11-20", "confidence": 0.55 },
+      "currency": { "value": "USD", "confidence": 0.85 },
+      "payment_method": { "value": null, "confidence": 0.40 },
+      "subtotal_minor": { "value": 1420, "confidence": 0.65 },
+      "tax_minor": { "value": 45, "confidence": 0.72 },
+      "tip_minor": { "value": 0, "confidence": 0.90 },
+      "total_minor": { "value": 1890, "confidence": 0.68 },
+      "line_items": [
+        { "name": "Organic Bananas", "quantity": 1, "unit_price_minor": 199, "total_minor": 199, "confidence": 0.82 },
+        { "name": "Almond Milk", "quantity": 1, "unit_price_minor": 349, "total_minor": 349, "confidence": 0.78 }
+      ],
+      "suggested_category": "Groceries",
+      "category_reason": "Grocery items (bananas, almond milk) from crumpled receipt.",
+      "notes": "Low OCR quality due to creases; line items and subtotal do not match total."
+    }
+  },
+  {
+    "id": "duplicate",
+    "name": "Duplicate Fuel Receipt",
+    "sourceType": "text",
+    "rawText": "SHELL SERVICE STATION #4092\nDate: 2026-11-19\nFuel Purchase: $52.50\nTOTAL: $52.50\nMastercard *9910\n(Email confirmation copy)",
+    "expected": {
+      "merchant": { "value": "Shell", "confidence": 0.95 },
+      "date": { "value": "2026-11-19", "confidence": 0.98 },
+      "currency": { "value": "USD", "confidence": 0.98 },
+      "payment_method": { "value": "Mastercard *9910", "confidence": 0.93 },
+      "subtotal_minor": { "value": 5250, "confidence": 0.96 },
+      "tax_minor": { "value": 0, "confidence": 0.95 },
+      "tip_minor": { "value": 0, "confidence": 0.99 },
+      "total_minor": { "value": 5250, "confidence": 0.99 },
+      "line_items": [
+        { "name": "Fuel Purchase", "quantity": 1, "unit_price_minor": 5250, "total_minor": 5250, "confidence": 0.95 }
+      ],
+      "suggested_category": "Fuel",
+      "category_reason": "Email confirmation for Shell fuel purchase.",
+      "notes": "Possible duplicate of Shell receipt on 2026-11-19."
+    }
+  },
+  {
+    "id": "refund",
+    "name": "Refund / Credit Memo",
+    "sourceType": "text",
+    "rawText": "REI CO-OP RETURN RECEIPT\nDate: 2026-11-21\nRETURN: 1x Camp Lantern   -$45.00\nTax Refund:                -$3.83\nTOTAL REFUNDED:           -$48.83\nCredited to Visa *4821",
+    "expected": {
+      "merchant": { "value": "REI Co-op", "confidence": 0.96 },
+      "date": { "value": "2026-11-21", "confidence": 0.98 },
+      "currency": { "value": "USD", "confidence": 0.99 },
+      "payment_method": { "value": "Visa *4821", "confidence": 0.95 },
+      "subtotal_minor": { "value": -4500, "confidence": 0.97 },
+      "tax_minor": { "value": -383, "confidence": 0.96 },
+      "tip_minor": { "value": 0, "confidence": 0.99 },
+      "total_minor": { "value": -4883, "confidence": 0.99 },
+      "line_items": [
+        { "name": "Camp Lantern (Return)", "quantity": 1, "unit_price_minor": -4500, "total_minor": -4500, "confidence": 0.96 }
+      ],
+      "suggested_category": "Other",
+      "category_reason": "Merchandise return / refund credit at REI Co-op.",
+      "notes": "Negative total indicates a refund."
+    }
+  },
+  {
+    "id": "handwritten",
+    "name": "Handwritten-Style Receipt",
+    "sourceType": "image",
+    "rawText": "HANDWRITTEN NOTE:\nMountain Shuttle Taxi\nNov 17, 2026\nAirport -> Cabin   $65.00\nTip                 $10.00\nTotal               $75.00\nCash",
+    "expected": {
+      "merchant": { "value": "Mountain Shuttle Taxi", "confidence": 0.72 },
+      "date": { "value": "2026-11-17", "confidence": 0.85 },
+      "currency": { "value": "USD", "confidence": 0.95 },
+      "payment_method": { "value": "Cash", "confidence": 0.88 },
+      "subtotal_minor": { "value": 6500, "confidence": 0.82 },
+      "tax_minor": { "value": 0, "confidence": 0.90 },
+      "tip_minor": { "value": 1000, "confidence": 0.85 },
+      "total_minor": { "value": 7500, "confidence": 0.90 },
+      "line_items": [
+        { "name": "Airport to Cabin Ride", "quantity": 1, "unit_price_minor": 6500, "total_minor": 6500, "confidence": 0.78 }
+      ],
+      "suggested_category": "Transport",
+      "category_reason": "Handwritten taxi/shuttle fare from airport to cabin.",
+      "notes": "Handwritten receipt; merchant confidence slightly below threshold."
+    }
+  },
+  {
+    "id": "multipage_pdf",
+    "name": "Multi-Page PDF Invoice",
+    "sourceType": "pdf",
+    "rawText": "--- PAGE 1 OF 2 ---\nUBER TRIP SUMMARY\nDate: 2026-11-22\nTrip 1: Downtown to Convention Center  $24.50\nTrip 2: Convention Center to Airport   $41.20\n--- PAGE 2 OF 2 ---\nBooking & Airport Fees                  $6.30\nSubtotal:                              $65.70\nTax/Fees:                               $6.30\nTip:                                   $10.00\nTOTAL CHARGED:                         $82.00\nVisa *4821",
+    "expected": {
+      "merchant": { "value": "Uber", "confidence": 0.97 },
+      "date": { "value": "2026-11-22", "confidence": 0.98 },
+      "currency": { "value": "USD", "confidence": 0.99 },
+      "payment_method": { "value": "Visa *4821", "confidence": 0.95 },
+      "subtotal_minor": { "value": 6570, "confidence": 0.96 },
+      "tax_minor": { "value": 630, "confidence": 0.94 },
+      "tip_minor": { "value": 1000, "confidence": 0.97 },
+      "total_minor": { "value": 8200, "confidence": 0.99 },
+      "line_items": [
+        { "name": "Trip 1: Downtown to Convention Center", "quantity": 1, "unit_price_minor": 2450, "total_minor": 2450, "confidence": 0.95 },
+        { "name": "Trip 2: Convention Center to Airport", "quantity": 1, "unit_price_minor": 4120, "total_minor": 4120, "confidence": 0.95 }
+      ],
+      "suggested_category": "Transport",
+      "category_reason": "Multi-page Uber trip summary PDF.",
+      "notes": null
+    }
+  }
+]
